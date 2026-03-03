@@ -1,122 +1,168 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Verifiers",
+  "theme": "aspen",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#6366F1",
+    "light": "#818CF8",
+    "dark": "#4F46E5"
   },
   "favicon": "/favicon.svg",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/primeintellect-ai/verifiers"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/primeintellect-ai/verifiers"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Documentation",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
+              "introduction",
               "quickstart",
-              "development"
+              "installation"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Core Concepts",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "concepts/environments",
+              "concepts/datasets",
+              "concepts/rubrics",
+              "concepts/rollouts"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Guides",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "guides/single-turn",
+              "guides/multi-turn",
+              "guides/tool-environments",
+              "guides/custom-environments",
+              "guides/evaluation",
+              "guides/training"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Integrations",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "integrations/prime-rl",
+              "integrations/hosted-training",
+              "integrations/environments-hub",
+              "integrations/openenv",
+              "integrations/mcp",
+              "integrations/reasoning-gym",
+              "integrations/textarena"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "API Reference",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Environment Classes",
             "pages": [
-              "api-reference/introduction"
+              "api/environment",
+              "api/single-turn-env",
+              "api/multi-turn-env",
+              "api/tool-env",
+              "api/stateful-tool-env",
+              "api/env-group"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Rubrics & Parsers",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "api/rubric",
+              "api/judge-rubric",
+              "api/math-rubric",
+              "api/parser",
+              "api/xml-parser"
+            ]
+          },
+          {
+            "group": "Clients",
+            "pages": [
+              "api/client",
+              "api/openai-client",
+              "api/anthropic-client"
+            ]
+          },
+          {
+            "group": "Experimental",
+            "pages": [
+              "api/experimental/harbor-env",
+              "api/experimental/mcp-env",
+              "api/experimental/cli-agent-env",
+              "api/experimental/gym-env"
+            ]
+          },
+          {
+            "group": "Data Types",
+            "pages": [
+              "api/types/state",
+              "api/types/messages",
+              "api/types/reward-func"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "api/utils/data",
+              "api/utils/config",
+              "api/utils/logging"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "CLI Reference",
+        "groups": [
+          {
+            "group": "Prime CLI",
+            "pages": [
+              "cli/overview",
+              "cli/lab-setup",
+              "cli/env-init",
+              "cli/env-install",
+              "cli/env-push",
+              "cli/eval-run",
+              "cli/eval-tui"
+            ]
+          },
+          {
+            "group": "Legacy Scripts",
+            "pages": [
+              "cli/vf-commands"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Examples",
+        "groups": [
+          {
+            "group": "Example Environments",
+            "pages": [
+              "examples/math-python",
+              "examples/gsm8k",
+              "examples/wordle",
+              "examples/wiki-search",
+              "examples/browser-examples"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

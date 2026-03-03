@@ -1,0 +1,301 @@
+---
+title: Config Utilities
+description: Environment variable validation utilities
+---
+
+# Config Utilities
+
+Utilities for validating required environment variables, particularly API keys.
+
+## Overview
+
+The `verifiers.utils.config_utils` module provides:
+- Environment variable validation
+- Clear error messages for missing keys
+- Guidance on setting secrets in different contexts
+
+## Functions
+
+### ensure_keys
+
+```python
+def ensure_keys(keys: list[str]) -> None
+```
+
+Validate that required environment variables are set.
+
+<ParamField path="keys" type="list[str]" required>
+  List of environment variable names to check (e.g., `["OPENAI_API_KEY", "ANTHROPIC_API_KEY"]`).
+</ParamField>
+
+**Raises**: `MissingKeyError` if any keys are not set in the environment.
+
+**Example**:
+```python
+import verifiers as vf
+
+def load_environment():
+    # Validate required API keys
+    vf.ensure_keys(["OPENAI_API_KEY"])
+    
+    return vf.SingleTurnEnv(
+        dataset=dataset,
+        rubric=rubric,
+    )
+```
+
+## MissingKeyError
+
+```python
+class MissingKeyError(ValueError):
+    def __init__(self, keys: list[str])
+```
+
+Exception raised when required environment variables are missing.
+
+<ParamField path="keys" type="list[str]">
+  List of missing environment variable names.
+</ParamField>
+
+**Error Message Format**:
+```
+Missing required environment variable(s): OPENAI_API_KEY, ANTHROPIC_API_KEY
+
+To set these variables:
+  - Environments Hub CI: Add secrets on the environment's Settings page
+  - Hosted Training: Set env_file in your config (e.g. env_file = ["secrets.env"])
+  - Local: Export in your shell (e.g. export OPENAI_API_KEY=...)
+```
+
+## Example Usage
+
+### Basic Validation
+
+```python
+import verifiers as vf
+from datasets import load_dataset
+
+def load_environment():
+    # Ensure OpenAI key is set
+    vf.ensure_keys(["OPENAI_API_KEY"])
+    
+    dataset = load_dataset("gsm8k", "main", split="test")
+    
+    return vf.SingleTurnEnv(
+        dataset=dataset,
+        rubric=vf.Rubric(lambda **kw: 1.0),
+    )
+```
+
+### Multiple Keys
+
+```python
+import verifiers as vf
+
+def load_environment():
+    # Check multiple API keys
+    vf.ensure_keys([
+        "OPENAI_API_KEY",
+        "ANTHROPIC_API_KEY",
+        "BROWSERBASE_API_KEY",
+    ])
+    
+    # ... environment setup ...
+```
+
+### Custom Services
+
+```python
+import verifiers as vf
+
+def load_environment():
+    # Validate custom service keys
+    vf.ensure_keys([
+        "GITHUB_TOKEN",
+        "SLACK_WEBHOOK_URL",
+        "DATABASE_URL",
+    ])
+    
+    # ... use these in your environment ...
+```
+
+### Error Handling
+
+```python
+import verifiers as vf
+
+def load_environment():
+    try:
+        vf.ensure_keys(["OPENAI_API_KEY"])
+    except vf.MissingKeyError as e:
+        print(f"Missing keys: {', '.join(e.keys)}")
+        print("Please set environment variables before continuing.")
+        raise
+    
+    # Safe to use API key here
+    return create_environment()
+```
+
+## Setting Environment Variables
+
+### Local Development
+
+```bash
+# Export in shell
+export OPENAI_API_KEY=sk-...
+export ANTHROPIC_API_KEY=sk-ant-...
+
+# Or use .env file with python-dotenv
+pip install python-dotenv
+```
+
+```python
+# load_dotenv in your script
+from dotenv import load_dotenv
+load_dotenv()
+
+import verifiers as vf
+vf.ensure_keys(["OPENAI_API_KEY"])  # Now works
+```
+
+### Environments Hub CI
+
+1. Go to your environment's page on Environments Hub
+2. Click **Settings**
+3. Add secrets in the **Environment Variables** section
+4. Secrets are automatically injected during CI runs
+
+### Hosted Training
+
+Create a `secrets.env` file:
+
+```bash
+# secrets.env
+OPENAI_API_KEY=sk-...
+ANTHROPIC_API_KEY=sk-ant-...
+```
+
+Reference in your training config:
+
+```python
+# config.py
+from verifiers.trainer import TrainConfig
+
+config = TrainConfig(
+    env_id="my_env",
+    env_file=["secrets.env"],  # Load secrets
+    # ... other config ...
+)
+```
+
+## Best Practices
+
+### 1. Validate Early
+
+Call `ensure_keys()` in `load_environment()` to fail fast:
+
+```python
+def load_environment():
+    # Fail immediately if keys missing
+    vf.ensure_keys(["OPENAI_API_KEY"])
+    
+    # Expensive operations only run if keys present
+    dataset = expensive_data_loading()
+    return create_env(dataset)
+```
+
+### 2. Document Required Keys
+
+List required keys in your environment's README:
+
+```markdown
+# My Environment
+
+## Required Environment Variables
+
+- `OPENAI_API_KEY`: OpenAI API key for model inference
+- `BROWSERBASE_API_KEY`: Browserbase API key for browser automation
+
+## Setup
+
+```bash
+export OPENAI_API_KEY=sk-...
+export BROWSERBASE_API_KEY=...
+```
+```
+
+### 3. Validate Only What You Use
+
+Don't validate keys you don't need:
+
+```python
+# Bad: Requires unnecessary keys
+vf.ensure_keys(["OPENAI_API_KEY", "ANTHROPIC_API_KEY"])
+# ... but only uses OpenAI
+
+# Good: Only check what's needed
+vf.ensure_keys(["OPENAI_API_KEY"])
+```
+
+### 4. Use Consistent Key Names
+
+Follow common conventions:
+- `*_API_KEY` for API keys
+- `*_URL` for endpoints
+- `*_TOKEN` for auth tokens
+
+```python
+vf.ensure_keys([
+    "OPENAI_API_KEY",      # API key
+    "DATABASE_URL",        # Connection string
+    "GITHUB_TOKEN",        # Auth token
+])
+```
+
+## Common API Key Names
+
+<ParamField path="OPENAI_API_KEY">
+  OpenAI API key (starts with `sk-`)
+</ParamField>
+
+<ParamField path="ANTHROPIC_API_KEY">
+  Anthropic API key (starts with `sk-ant-`)
+</ParamField>
+
+<ParamField path="PRIME_API_KEY">
+  Prime API key for inference
+</ParamField>
+
+<ParamField path="BROWSERBASE_API_KEY">
+  Browserbase API key for browser environments
+</ParamField>
+
+<ParamField path="GITHUB_TOKEN">
+  GitHub personal access token
+</ParamField>
+
+<ParamField path="HF_TOKEN">
+  HuggingFace access token
+</ParamField>
+
+## Error Message Customization
+
+The default error message provides context-specific guidance. You can catch and customize:
+
+```python
+import verifiers as vf
+
+def load_environment():
+    try:
+        vf.ensure_keys(["CUSTOM_API_KEY"])
+    except vf.MissingKeyError as e:
+        print("\nCustom instructions:")
+        print("Get your API key from: https://custom-service.com/api-keys")
+        print("Then set: export CUSTOM_API_KEY=<your-key>\n")
+        raise
+```
+
+## See Also
+
+- [Environment](/api/environment) - Base environment class
+- [ClientConfig](/api/client) - Configuring API clients
