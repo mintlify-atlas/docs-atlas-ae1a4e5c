@@ -1,0 +1,193 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "Verifiers",
+  "projectDescription": "A Python library for creating RL environments to train and evaluate LLMs with datasets, harnesses, and reward functions.",
+  "theme": "aspen",
+  "primaryColor": "#6366F1",
+  "lightColor": "#818CF8",
+  "darkColor": "#4F46E5",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/environments",
+              "concepts/datasets",
+              "concepts/rubrics",
+              "concepts/rollouts"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/single-turn",
+              "guides/multi-turn",
+              "guides/tool-environments",
+              "guides/custom-environments",
+              "guides/evaluation",
+              "guides/training"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/prime-rl",
+              "integrations/hosted-training",
+              "integrations/environments-hub",
+              "integrations/openenv",
+              "integrations/mcp",
+              "integrations/reasoning-gym",
+              "integrations/textarena"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Environment Classes",
+            "pages": [
+              "api/environment",
+              "api/single-turn-env",
+              "api/multi-turn-env",
+              "api/tool-env",
+              "api/stateful-tool-env",
+              "api/env-group"
+            ]
+          },
+          {
+            "group": "Rubrics & Parsers",
+            "pages": [
+              "api/rubric",
+              "api/judge-rubric",
+              "api/math-rubric",
+              "api/parser",
+              "api/xml-parser"
+            ]
+          },
+          {
+            "group": "Clients",
+            "pages": [
+              "api/client",
+              "api/openai-client",
+              "api/anthropic-client"
+            ]
+          },
+          {
+            "group": "Experimental",
+            "pages": [
+              "api/experimental/harbor-env",
+              "api/experimental/mcp-env",
+              "api/experimental/cli-agent-env",
+              "api/experimental/gym-env"
+            ]
+          },
+          {
+            "group": "Data Types",
+            "pages": [
+              "api/types/state",
+              "api/types/messages",
+              "api/types/reward-func"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "api/utils/data",
+              "api/utils/config",
+              "api/utils/logging"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "CLI Reference",
+        "groups": [
+          {
+            "group": "Prime CLI",
+            "pages": [
+              "cli/overview",
+              "cli/lab-setup",
+              "cli/env-init",
+              "cli/env-install",
+              "cli/env-push",
+              "cli/eval-run",
+              "cli/eval-tui"
+            ]
+          },
+          {
+            "group": "Legacy Scripts",
+            "pages": [
+              "cli/vf-commands"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Examples",
+        "groups": [
+          {
+            "group": "Example Environments",
+            "pages": [
+              "examples/math-python",
+              "examples/gsm8k",
+              "examples/wordle",
+              "examples/wiki-search",
+              "examples/browser-examples"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Single-turn and multi-turn RL environments for LLMs",
+    "Dataset management with HuggingFace datasets integration",
+    "Flexible reward functions and rubrics for scoring",
+    "Tool-use environments with MCP and stateful tools",
+    "Integration with prime-rl training framework",
+    "Built-in evaluation system with TUI",
+    "Environment Hub for sharing and discovering environments",
+    "Support for OpenAI and Anthropic API clients",
+    "Experimental environments for Harbor, OpenEnv, and browser agents"
+  ],
+  "publicApiSurface": [
+    "vf.Environment",
+    "vf.SingleTurnEnv",
+    "vf.MultiTurnEnv",
+    "vf.ToolEnv",
+    "vf.StatefulToolEnv",
+    "vf.EnvGroup",
+    "vf.Rubric",
+    "vf.JudgeRubric",
+    "vf.MathRubric",
+    "vf.RubricGroup",
+    "vf.Parser",
+    "vf.ThinkParser",
+    "vf.XMLParser",
+    "vf.Client",
+    "vf.OpenAIChatCompletionsClient",
+    "vf.AnthropicMessagesClient",
+    "vf.load_environment",
+    "vf.load_example_dataset",
+    "vf.ensure_keys",
+    "prime lab setup",
+    "prime env init",
+    "prime env install",
+    "prime env push",
+    "prime eval run",
+    "prime eval tui"
+  ]
+}
