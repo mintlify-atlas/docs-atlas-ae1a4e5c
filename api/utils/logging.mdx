@@ -129,7 +129,9 @@ with vf.log_level("DEBUG"):
 def quiet_verifiers() -> ContextManager
 ```
 
-Context manager to temporarily silence Verifiers logging (sets level to `WARNING`).
+Context manager to temporarily silence Verifiers logging (sets level to `WARNING`). Useful for suppressing INFO and DEBUG messages during specific operations while still showing warnings and errors.
+
+**Returns**: Context manager that temporarily sets log level to WARNING.
 
 **Example**:
 ```python
@@ -158,31 +160,57 @@ def print_prompt_completions_sample(
 ) -> None
 ```
 
-Print a formatted table of prompts, completions, and rewards (used internally by trainer).
+Print a formatted table of prompts, completions, and rewards. Displays samples in a Rich table with color-coded columns (yellow for prompts, green for completions, cyan for rewards). Errors are shown in red within the completion column.
 
-<ParamField path="prompts" type="list[Messages]">
-  List of input prompts.
+<ParamField path="prompts" type="list[Messages]" required>
+  List of input prompts (message format).
 </ParamField>
 
-<ParamField path="completions" type="list[Messages]">
-  List of model completions.
+<ParamField path="completions" type="list[Messages]" required>
+  List of model completions (message format).
 </ParamField>
 
-<ParamField path="errors" type="list[Error | ErrorInfo | None]">
-  List of errors (or None for successful rollouts).
+<ParamField path="errors" type="list[Error | ErrorInfo | None]" required>
+  List of errors (or `None` for successful rollouts).
 </ParamField>
 
-<ParamField path="rewards" type="list[float]">
-  List of reward scores.
+<ParamField path="rewards" type="list[float]" required>
+  List of reward scores. If fewer rewards than prompts, pads with `0.0`.
 </ParamField>
 
-<ParamField path="step" type="int">
-  Training step number.
+<ParamField path="step" type="int" required>
+  Training step number (displayed in panel title).
 </ParamField>
 
 <ParamField path="num_samples" type="int" default="1">
-  Number of samples to display.
+  Number of samples to display from the lists.
 </ParamField>
+
+**Example**:
+```python
+from verifiers.utils.logging_utils import print_prompt_completions_sample
+
+prompts = [
+    [{"role": "user", "content": "What is 2+2?"}],
+    [{"role": "user", "content": "Solve x^2=16"}],
+]
+completions = [
+    [{"role": "assistant", "content": "2+2=4"}],
+    [{"role": "assistant", "content": "x=4 or x=-4"}],
+]
+errors = [None, None]
+rewards = [1.0, 1.0]
+
+print_prompt_completions_sample(
+    prompts=prompts,
+    completions=completions,
+    errors=errors,
+    rewards=rewards,
+    step=42,
+    num_samples=2,
+)
+# Displays formatted table with both samples
+```
 
 ### print_time
 

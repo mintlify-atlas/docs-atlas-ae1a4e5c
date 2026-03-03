@@ -141,17 +141,33 @@ print(formatted[0]["prompt"])
 def extract_boxed_answer(text: str) -> str
 ```
 
-Extract content from LaTeX `\boxed{}` commands.
+Extract content from LaTeX `\boxed{}` commands. Finds the last occurrence of `\boxed{...}` in the text and returns the content between matching braces. If no boxed answer is found or braces don't match, returns the original text.
+
+<ParamField path="text" type="str" required>
+  Text containing LaTeX boxed answer (e.g., `"\boxed{42}"`).
+</ParamField>
+
+**Returns**: `str` - Extracted answer content, or original text if no valid boxed answer found.
 
 **Example**:
 ```python
 from verifiers.utils.data_utils import extract_boxed_answer
 
+# Simple answer
 text = "The answer is \\boxed{42}"
 result = extract_boxed_answer(text)  # "42"
 
+# Nested braces
 text = "\\boxed{x = \\frac{1}{2}}"
 result = extract_boxed_answer(text)  # "x = \\frac{1}{2}"
+
+# Multiple boxed answers - extracts last one
+text = "First \\boxed{A}, then \\boxed{B}"
+result = extract_boxed_answer(text)  # "B"
+
+# No boxed answer
+text = "Just plain text"
+result = extract_boxed_answer(text)  # "Just plain text"
 ```
 
 ### extract_hash_answer
@@ -160,14 +176,29 @@ result = extract_boxed_answer(text)  # "x = \\frac{1}{2}"
 def extract_hash_answer(text: str) -> str
 ```
 
-Extract answer after `####` delimiter (GSM8K format).
+Extract answer after `####` delimiter (GSM8K format). Returns the text after the first `####` marker, stripped of leading/trailing whitespace. If no delimiter is found, returns the original text.
+
+<ParamField path="text" type="str" required>
+  Text containing hash-delimited answer (e.g., `"Solution here\n#### 42"`).
+</ParamField>
+
+**Returns**: `str` - Answer after `####` delimiter, or original text if no delimiter found.
 
 **Example**:
 ```python
 from verifiers.utils.data_utils import extract_hash_answer
 
+# Standard GSM8K format
 text = "Step 1: Add them.\nStep 2: Get result.\n#### 42"
 result = extract_hash_answer(text)  # "42"
+
+# With spaces
+text = "Solution goes here #### 100"
+result = extract_hash_answer(text)  # "100"
+
+# No delimiter
+text = "Just an answer"
+result = extract_hash_answer(text)  # "Just an answer"
 ```
 
 ### strip_non_numeric

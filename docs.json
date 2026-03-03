@@ -77,6 +77,8 @@
               "api/multi-turn-env",
               "api/tool-env",
               "api/stateful-tool-env",
+              "api/python-env",
+              "api/sandbox-env",
               "api/env-group"
             ]
           },
@@ -84,9 +86,12 @@
             "group": "Rubrics & Parsers",
             "pages": [
               "api/rubric",
+              "api/rubric-group",
               "api/judge-rubric",
               "api/math-rubric",
               "api/parser",
+              "api/think-parser",
+              "api/maybe-think-parser",
               "api/xml-parser"
             ]
           },
@@ -95,7 +100,18 @@
             "pages": [
               "api/client",
               "api/openai-client",
+              "api/openai-completions-client",
+              "api/openai-token-client",
               "api/anthropic-client"
+            ]
+          },
+          {
+            "group": "Integration Classes",
+            "pages": [
+              "api/integrations/textarena-env",
+              "api/integrations/reasoning-gym-env",
+              "api/integrations/browser-env",
+              "api/integrations/openenv-env"
             ]
           },
           {
@@ -104,7 +120,8 @@
               "api/experimental/harbor-env",
               "api/experimental/mcp-env",
               "api/experimental/cli-agent-env",
-              "api/experimental/gym-env"
+              "api/experimental/gym-env",
+              "api/experimental/rollout-gateway-mixin"
             ]
           },
           {

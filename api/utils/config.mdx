@@ -44,14 +44,18 @@ def load_environment():
     )
 ```
 
-## MissingKeyError
+## Exceptions
+
+### MissingKeyError
 
 ```python
 class MissingKeyError(ValueError):
     def __init__(self, keys: list[str])
 ```
 
-Exception raised when required environment variables are missing.
+Exception raised when required environment variables are missing. Provides helpful error messages with context-specific guidance for setting environment variables in different deployment scenarios.
+
+**Attributes**:
 
 <ParamField path="keys" type="list[str]">
   List of missing environment variable names.
@@ -65,6 +69,18 @@ To set these variables:
   - Environments Hub CI: Add secrets on the environment's Settings page
   - Hosted Training: Set env_file in your config (e.g. env_file = ["secrets.env"])
   - Local: Export in your shell (e.g. export OPENAI_API_KEY=...)
+```
+
+**Example**:
+```python
+import verifiers as vf
+
+try:
+    vf.ensure_keys(["OPENAI_API_KEY", "ANTHROPIC_API_KEY"])
+except vf.MissingKeyError as e:
+    print(f"Missing {len(e.keys)} keys: {e.keys}")
+    # Missing 2 keys: ['OPENAI_API_KEY', 'ANTHROPIC_API_KEY']
+    raise
 ```
 
 ## Example Usage
